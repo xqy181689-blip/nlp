@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中文分词算法对比</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>中文分词算法对比</h1>
+      <p class="subtitle">输入或导入文本，对比 jieba / pkuseg / THULAC 等分词结果与词频、词性、词云</p>
+    </header>
+
+    <section class="input-section card">
+      <h2>输入文本</h2>
+      <div class="input-row">
+        <textarea id="textInput" placeholder="在此粘贴或输入中文长文本…" rows="6"></textarea>
+      </div>
+      <div class="actions">
+        <label class="btn btn-secondary">
+          <input type="file" id="docxFile" accept=".docx" hidden> 从 Word 导入
+        </label>
+        <button type="button" id="btnAnalyze" class="btn btn-primary">开始分析</button>
+      </div>
+    </section>
+
+    <section class="params-section card">
+      <h2>分析选项</h2>
+      <div class="params-grid">
+        <div class="param-group">
+          <label>简繁转换</label>
+          <select id="paramToTraditional">
+            <option value="false">转为简体</option>
+            <option value="true">转为繁体</option>
+          </select>
+        </div>
+        <div class="param-group">
+          <label>词频 Top N</label>
+          <input type="number" id="paramTopN" value="5" min="1" max="20">
+        </div>
+      </div>
+      <div class="method-params">
+        <h3>jieba 参数</h3>
+        <div class="params-inline">
+          <label class="checkbox-label"><input type="checkbox" id="jiebaUseHmm" checked> 使用 HMM</label>
+          <label class="checkbox-label"><input type="checkbox" id="jiebaFullMode"> 全模式</label>
+        </div>
+        <h3>pkuseg 参数</h3>
+        <div class="params-inline">
+          <label>模型</label>
+          <select id="pkusegModel">
+            <option value="default">default</option>
+            <option value="news">news</option>
+            <option value="web">web</option>
+            <option value="medicine">medicine</option>
+            <option value="tourism">tourism</option>
+          </select>
+        </div>
+        <h3>THULAC 参数（清华大学）</h3>
+        <div class="params-inline">
+          <label class="checkbox-label"><input type="checkbox" id="thulacSegOnly"> 仅分词（不标注词性）</label>
+          <label class="checkbox-label"><input type="checkbox" id="thulacT2S"> 繁体转简体</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="results" id="results">
+      <div class="method-tabs" id="methodTabs"></div>
+      <div class="cards-container" id="cardsContainer"></div>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>

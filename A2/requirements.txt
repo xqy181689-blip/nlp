@@ -1,0 +1,6 @@
+streamlit
+spacy
+benepar
+nltk
+svgling
+transformers>=4.2.2,<5.0.0

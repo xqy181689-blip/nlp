@@ -1,0 +1,7 @@
+flask
+jieba
+python-docx
+opencc-python-reimplemented
+wordcloud
+# 可选：pip install thulac 以启用 THULAC（清华）分词对比
+# 可选：pip install numpy && pip install pkuseg 以启用 pkuseg 对比（Windows/Python3.10+ 上常安装失败）

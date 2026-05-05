@@ -1,0 +1,32 @@
+# 所有子项目下的虚拟环境（不要上传）
+**/.venv/
+**/venv/
+**/env/
+**/.env/
+**/.virtualenv/
+**/virtualenv/
+**/.conda/
+
+# Python
+**/__pycache__/
+**/*.py[cod]
+**/*$py.class
+**/*.so
+**/.Python
+
+# 模型与缓存（体积大）
+**/.cache/
+**/huggingface/
+
+# Jupyter
+**/.ipynb_checkpoints/
+
+# IDE / 系统
+**/.idea/
+**/.vscode/
+**/*.swp
+**/.DS_Store
+**/Thumbs.db
+
+# Streamlit 密钥（若有）
+**/.streamlit/secrets.toml
